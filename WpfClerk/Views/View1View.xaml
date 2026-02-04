@@ -1,0 +1,72 @@
+<UserControl x:Class="WpfClerk.Views.View1View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="400"
+             d:DesignWidth="760">
+    <Grid Margin="16">
+        <Grid.Resources>
+            <Style x:Key="CollapsedWhenAuth" TargetType="FrameworkElement">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsAuthenticated}" Value="True">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="VisibleWhenAuth" TargetType="FrameworkElement">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsAuthenticated}" Value="True">
+                        <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Resources>
+
+        <TextBlock Style="{StaticResource CollapsedWhenAuth}"
+                   Text="Пожалуйста, авторизуйтесь или зарегистрируйтесь."
+                   FontSize="16"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center" />
+
+        <StackPanel Style="{StaticResource VisibleWhenAuth}">
+            <TextBlock Text="Данные пользователя"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,12" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Id" Grid.Row="0" Grid.Column="0" Margin="0,0,0,8" />
+                <TextBlock Text="{Binding UserId}" Grid.Row="0" Grid.Column="1" Margin="0,0,0,8" />
+
+                <TextBlock Text="Имя" Grid.Row="1" Grid.Column="0" Margin="0,0,0,8" />
+                <TextBlock Text="{Binding FirstName}" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" />
+
+                <TextBlock Text="Фамилия" Grid.Row="2" Grid.Column="0" Margin="0,0,0,8" />
+                <TextBlock Text="{Binding LastName}" Grid.Row="2" Grid.Column="1" Margin="0,0,0,8" />
+
+                <TextBlock Text="Email" Grid.Row="3" Grid.Column="0" Margin="0,0,0,8" />
+                <TextBlock Text="{Binding Email}" Grid.Row="3" Grid.Column="1" Margin="0,0,0,8" />
+
+                <TextBlock Text="Телефон" Grid.Row="4" Grid.Column="0" Margin="0,0,0,8" />
+                <TextBlock Text="{Binding Phone}" Grid.Row="4" Grid.Column="1" Margin="0,0,0,8" />
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

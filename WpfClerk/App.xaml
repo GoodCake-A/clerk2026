@@ -1,9 +1,15 @@
-﻿<Application x:Class="WpfClerk.App"
+<Application x:Class="WpfClerk.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:WpfClerk"
-             StartupUri="MainWindow.xaml">
+             xmlns:viewModels="clr-namespace:WpfClerk.ViewModels"
+             xmlns:views="clr-namespace:WpfClerk.Views">
     <Application.Resources>
-         
+        <DataTemplate DataType="{x:Type viewModels:View1ViewModel}">
+            <views:View1View />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:View2ViewModel}">
+            <views:View2View />
+        </DataTemplate>
     </Application.Resources>
 </Application>
